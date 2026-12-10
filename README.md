@@ -46,9 +46,21 @@ staff-facing management workspace.
   the activity log.
 - **Employee and HR management** — Employee, department, job, and job-history
   records are available, with related employee reports.
-- **Public product catalog** — Visitors can browse, search, and sort products
-  published to the Store and view current catalog prices. A browser-based cart
-  is available for preview; it does not place orders.
+- **Store checkout and order history** — Signed-in customers can review their
+  cart, submit delivery details, select terms already authorized for their ERP
+  customer account, and view printable receipts and order history. Checkout
+  validates current prices and creates the existing ERP sales records
+  atomically. Checkout never creates a payment record; payment entries recorded
+  by authorized staff in the existing ERP Payments module update Store order
+  payment status. Store and Dashboard use the same Supabase Auth project and
+  shared client session. Store registrations receive a linked ERP customer
+  record keyed by Auth user ID. Existing shared accounts must explicitly enroll;
+  enrollment reuses a customer only when the account's own Store order history
+  identifies exactly one active ERP customer. Otherwise it creates a new
+  customer record. Ambiguous history is blocked for administrator review, and
+  customer names are never used to match accounts. Store registration skips
+  confirmation emails, while Homepage registration retains its
+  email-confirmation flow.
 
 ## Technology Stack
 
@@ -58,7 +70,92 @@ staff-facing management workspace.
 - **Supabase Auth** for authentication and account sessions.
 - **Supabase and PostgreSQL** for business records, permissions, and activity
   data.
-- **Supabase Edge Functions** for the administrator invitation flow.
+- **Supabase Edge Functions** for administrator invitations and Store account
+  registration.
+
+## Installation
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+- A Supabase project
+
+### Setup
+
+1. Clone the repository and open it in a terminal.
+
+   ```powershell
+   git clone https://github.com/Mintate-dev/Spotibai.git
+   cd Spotibai
+   ```
+
+2. Install the project dependencies.
+
+   ```powershell
+   npm ci
+   ```
+
+3. Create a `.env.local` file in the repository root:
+
+   ```env
+   VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+   ```
+
+   Use the Supabase project URL and publishable key from **Project Settings >
+   API**. Never commit real keys or credentials.
+
+4. Start the local development server.
+
+   ```powershell
+   npm run dev
+   ```
+
+   Open the local address printed by Vite, usually
+   `http://127.0.0.1:5173`.
+
+### Build for Production
+
+```powershell
+npm run build
+npm run preview
+```
+
+The production files are written to `dist/`.
+
+## Testing
+
+Install the Chromium browser used by Playwright once after installing the
+dependencies:
+
+```powershell
+npx playwright install chromium
+```
+
+Run the smoke-test suite:
+
+```powershell
+npm run test:smoke
+```
+
+The Playwright configuration starts Vite on `http://127.0.0.1:4179` and stops
+it after the test run. Without smoke-test credentials, tests that require
+authentication are skipped.
+
+For authenticated smoke tests, use only an isolated Supabase test project. Set
+the following environment variables before running the suite:
+
+```powershell
+$env:SMOKE_TEST_ENVIRONMENT="test"
+$env:SMOKE_TEST_CONFIRMATION="I_VERIFIED_THIS_IS_AN_ISOLATED_TEST_PROJECT"
+$env:SMOKE_TEST_SUPABASE_URL="https://your-test-project-ref.supabase.co"
+$env:SMOKE_TEST_SUPABASE_PUBLISHABLE_KEY="your-test-publishable-key"
+$env:SMOKE_TEST_EMAIL="isolated-test-user@example.com"
+$env:SMOKE_TEST_PASSWORD="isolated-test-password"
+$env:SMOKE_TEST_INVALID_PASSWORD="another-invalid-password"
+npm run test:smoke
+```
 
 ## Development Team
 
@@ -82,12 +179,26 @@ staff-facing management workspace.
 
 ## Project Status
 
-The repository contains working implementations of the authentication flows,
+The repository contains working implementations of authentication, the
 role-aware business workspace, core record-management modules, reports,
-activity feed, and public product catalog. The public Store supports browsing
-and a local cart preview, but online ordering and checkout are not available.
-Spotibai ERP remains under development, and the website's live data features
-depend on the connected Supabase services and database.
+activity feed, public catalog, and Store checkout interface. Store checkout
+uses the existing shared Supabase Auth profile, private order table, and
+checkout RPCs. The checkout migration was applied previously. The additive
+`20261210010000_store_customer_auto_registration.sql` and
+`20261210020000_store_customer_enrollment_recovery.sql` migrations and the
+`20261210110000_store_customer_stamp.sql` migration and the `store-register`
+Edge Function are required for automatic Store customer creation, account
+enrollment, legacy-link recovery, and Store customer audit-stamp handling.
+These changes have not been applied or deployed in this work.
+Deploy `store-register` with the included function configuration and set its
+`ALLOWED_ORIGINS` secret to the production Store origin(s).
+New Store registrations skip email confirmation; Homepage-created accounts
+retain it. Existing shared accounts can explicitly enroll without changing
+their Dashboard roles or permissions. Enrollment recovers an ERP relationship
+only from a unique customer in the account's own Store order history; otherwise
+it creates a new ERP customer. Ambiguous order history requires administrator
+review. Store-specific profile fields do not overwrite Dashboard contact data.
+Store and Dashboard use the same existing Supabase URL and publishable key.
 
 ## Repository Guide
 
