@@ -1,26 +1,32 @@
-﻿# S2-DBA-03 — Validation Constraints (payTerms, unit)
+﻿# S2-DBA-03 — Validation Constraints
 
-**Issue:** #71
+## Issue
+- GitHub Issue: #71
+- Branch: db/s2-dba-03
 
 ## Objective
+Document and validate database constraints for customer payment terms and product units.
 
-Document and verify the allowed payment terms and product unit values enforced by database constraints.
+## Validation Rules
 
-## Scope
+### Customer Payment Terms
+- Column: `customer.payterm`
+- Data type: `VARCHAR(3)`
+- Allowed values: `COD`, `30D`, `45D`
+- Constraint: `pay_ck`
 
-- Verify customer.payterm allows COD, 30D, and 45D.
-- Verify product.unit allows pc, ea, mtr, pkg, and ltr.
-- Confirm the constraints exist in the initial schema and remote schema snapshot.
-- Avoid duplicate constraints.
+### Product Unit
+- Constraint: `unit_ck`
+- Allowed values: `pc`, `ea`, `mtr`, `pkg`, `ltr`
 
-## Validation
+## Application Validation
+- The customer payment-terms dropdown uses `COD`, `30D`, and `45D`.
+- Frontend validation checks submitted payment terms against the allowed values.
 
-- Verify valid payment terms are accepted.
-- Verify invalid payment terms are rejected.
-- Verify valid product units are accepted.
-- Verify invalid product units are rejected.
-- Confirm existing records remain unaffected.
+## Testing
+- Verify invalid payment terms and units are rejected.
+- Verify valid values are accepted.
+- Confirm application validation matches database rules.
 
 ## Status
-
-Existing constraints identified. Database validation and final documentation review pending.
+Existing constraints and application validation documented.
