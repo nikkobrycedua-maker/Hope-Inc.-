@@ -1,39 +1,37 @@
 ﻿# S2-DBA-05 — Demo Data for Customer, Product, and Price History
 
 ## Issue
-S2-DBA-05 (#84)
+- GitHub Issue: #84
+- Branch: db/s2-dba-05
 
-## Purpose
-Define a safe and repeatable demo dataset for customer, product, and price history records.
+## Objective
+Prepare representative demo data for customer records, product records, and product price history.
 
 ## Scope
-The demo dataset should include:
-- Fictional customer records.
-- Sample product records.
-- Product price history with effective dates.
-- Relationships between customers, products, and related records.
+- Provide sample customer records.
+- Provide sample product records.
+- Provide corresponding price history records.
+- Ensure price history references valid products.
+- Use valid payment terms and product units.
+- Respect existing primary keys, foreign keys, and constraints.
 
 ## Data Requirements
-- Use fictional names and sample values only.
-- Use consistent primary and foreign key relationships.
-- Include multiple price history entries for at least one product.
-- Ensure price history dates are logically ordered.
-- Avoid duplicate identifiers.
-- Do not use real customer information.
+- Use unique demo identifiers.
+- Avoid duplicating existing records.
+- Use realistic but fictional customer and product information.
+- Ensure price history dates and prices are valid.
+- Respect existing soft-delete conventions.
 
-## Validation Checklist
-- [ ] Customer records have unique identifiers.
-- [ ] Product records have unique identifiers.
-- [ ] Price history references valid products.
-- [ ] Price history entries contain valid prices and dates.
-- [ ] Demo data can be distinguished from production data.
-- [ ] No existing production records are modified.
+## Validation
+- Confirm all demo records satisfy database constraints.
+- Verify product and customer relationships.
+- Verify price history can be queried by product and effective date.
+- Test the seed script on a development database.
 
 ## Safety
-- Do not insert demo records into production.
-- Do not delete or overwrite existing records.
-- Review seed scripts before execution.
-- Use an approved development or test database.
+- Do not insert real customer personal information.
+- Do not overwrite or delete existing records.
+- Do not execute against production without approval.
 
 ## Status
-Documentation prepared. Demo data implementation and database validation remain pending.
+Documentation prepared. Demo seed SQL and database validation pending.
