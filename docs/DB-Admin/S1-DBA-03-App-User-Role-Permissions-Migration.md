@@ -4,11 +4,11 @@
 
 ## Objective
 
-Implement the database migration for the application user and permission catalogue.
+Implement the database migration for application users and the permission catalogue.
 
 ## Scope
 
-- Add the role and blocked flag to app_user.
+- Add role and blocked flag support to app_user.
 - Create the role catalogue.
 - Create the module catalogue.
 - Create the rights catalogue.
@@ -18,7 +18,7 @@ Implement the database migration for the application user and permission catalog
 
 - Verify table structures and relationships.
 - Verify foreign key and uniqueness constraints.
-- Verify permission records can be soft-deleted without physical deletion.
+- Verify soft-delete behavior.
 - Verify existing user and permission records are preserved.
 - Verify the migration can be applied safely.
 
