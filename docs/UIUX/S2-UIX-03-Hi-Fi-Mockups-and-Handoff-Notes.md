@@ -1,109 +1,64 @@
 ﻿# S2-UIX-03 — Hi-Fi Mockups and Handoff Notes
 
-**Issue:** #70  
-**Status:** Design specification and developer handoff  
-**Related design system:** `docs/UIUX/S1-UIX-01-Design-System.md`
+**Issue:** #70
+**Category:** UI/UX Design
+**Status:** Documentation / Handoff Specification
 
 ## 1. Objective
 
-Define high-fidelity UI specifications and developer handoff notes for the selected Hope Inc. ERP screens. The goal is to provide a consistent visual direction, reusable components, responsive behavior, and implementation guidance.
+Define the high-fidelity mockup requirements and developer handoff guidelines for the Hope Inc. ERP system.
 
 ## 2. Scope
 
 This document covers:
-
 - Screen layout and visual hierarchy
-- Color and typography references
-- Spacing and component specifications
+- Colors and typography
+- Spacing and reusable components
 - Interactive states
 - Responsive behavior
-- Accessibility requirements
-- Developer implementation notes
-- Design review and handoff checklist
+- Accessibility
+- Developer handoff requirements
 
-## 3. Design System Reference
+## 3. Design System
 
-Use the existing design-system documentation as the primary reference.
+Use the existing design system documented in:
 
-### 3.1 Colors
+`docs/UIUX/S1-UIX-01-Design-System.md`
 
-Use the documented design-system colors for:
+Follow its approved:
+- Color palette
+- Typography hierarchy
+- Spacing guidelines
+- Buttons and form components
+- Cards, panels, and dialogs
 
-- Primary actions
-- Secondary actions
-- Page backgrounds
-- Cards and panels
-- Borders and dividers
-- Success, warning, and error feedback
-- Text and muted text
+Avoid introducing inconsistent styles without approval.
 
-Do not introduce new global colors without design approval.
-
-### 3.2 Typography
-
-Follow the typography hierarchy defined in the design system:
-
-- Page titles
-- Section headings
-- Subheadings
-- Body text
-- Labels
-- Helper text
-- Buttons and navigation items
-
-Maintain readable font sizes, weights, and line heights.
-
-### 3.3 Spacing
-
-Use consistent spacing for:
-
-- Page margins
-- Section gaps
-- Card padding
-- Form field spacing
-- Button groups
-- Dialog content
-
-Avoid arbitrary spacing values when an existing design-system value is available.
-
-## 4. High-Fidelity Mockup Specifications
+## 4. High-Fidelity Mockup Requirements
 
 ### 4.1 Page Layout
 
-Each screen should include:
-
-- Clear page title and purpose
+Each screen should have:
+- Clear page title
 - Consistent navigation
-- Main content area
-- Appropriate content hierarchy
+- Organized content sections
+- Appropriate visual hierarchy
 - Consistent alignment and spacing
-- Clear primary and secondary actions
+- Clearly visible primary actions
 
-### 4.2 Cards and Panels
+### 4.2 Forms
 
-Cards and panels should:
+Forms should include:
+- Visible labels
+- Appropriate input fields
+- Required-field indicators when applicable
+- Helper text where necessary
+- Validation and error messages
+- Clear submission and cancellation actions
 
-- Use consistent padding
-- Have clear headings
-- Maintain readable content spacing
-- Use consistent borders and backgrounds
-- Avoid unnecessary decorative elements
+### 4.3 Buttons
 
-### 4.3 Forms
-
-Form designs should include:
-
-- Visible field labels
-- Appropriate input types
-- Required-field indicators where applicable
-- Helper text when needed
-- Validation and error states
-- Clear submission actions
-
-### 4.4 Buttons
-
-Define visual states for:
-
+Document the appearance of:
 - Primary buttons
 - Secondary buttons
 - Text buttons
@@ -111,133 +66,107 @@ Define visual states for:
 - Loading buttons
 - Destructive actions
 
-Button labels should clearly describe their actions.
+### 4.4 Cards and Dialogs
 
-### 4.5 Dialogs and Modals
+Cards should have consistent padding, headings, and content spacing.
 
-Dialogs should include:
-
-- Clear title
-- Brief explanation when necessary
-- Main content area
-- Primary action
-- Secondary or cancel action
-- Appropriate dismissal behavior
-
-Important actions should have clear confirmation or cancellation options.
+Dialogs should include a title, relevant content, and clear primary and secondary actions.
 
 ## 5. Interactive States
 
-Document the expected appearance and behavior of:
-
-| State | Expected presentation |
+| State | Expected behavior |
 |---|---|
 | Default | Normal component appearance |
-| Hover | Visual indication when supported |
-| Focus | Clearly visible keyboard focus |
-| Active | Feedback during interaction |
-| Disabled | Visually unavailable control |
-| Loading | Progress feedback |
-| Success | Confirmation message |
+| Hover | Visual feedback where supported |
+| Focus | Visible keyboard focus |
+| Active | Interaction feedback |
+| Disabled | Clearly unavailable control |
+| Loading | Progress indication |
+| Success | Confirmation feedback |
 | Error | Clear error feedback |
 | Empty | Helpful empty-state message |
 
 ## 6. Responsive Design
 
-Mockups should account for:
-
 ### Desktop
-- Full navigation and content layout
-- Appropriate use of available screen width
-- Comfortable spacing between sections
+- Full navigation
+- Organized content columns
+- Consistent spacing
 
 ### Tablet
 - Adapted navigation
-- Flexible content columns
-- Appropriate card resizing
+- Flexible content layout
+- Resized cards and panels
 
 ### Mobile
-- Single-column content where appropriate
-- Readable text and controls
-- Touch-friendly interaction areas
+- Compact navigation
+- Single-column layouts where appropriate
+- Readable text
+- Touch-friendly controls
 - No unintended horizontal overflow
 
-Exact breakpoints should follow the project's established responsive standards.
+## 7. Accessibility
 
-## 7. Accessibility Requirements
-
-- Maintain sufficient text and component contrast.
-- Use clear and descriptive labels.
-- Provide visible keyboard focus.
+- Maintain sufficient contrast.
+- Use descriptive labels.
 - Support keyboard navigation.
-- Do not communicate status through color alone.
+- Provide visible focus indicators.
+- Do not rely on color alone to communicate status.
 - Associate validation messages with their fields.
-- Use understandable error messages.
 - Maintain logical heading order.
 
-## 8. Developer Handoff Notes
+## 8. Developer Handoff
 
 For every finalized screen, provide:
 
-| Handoff item | Description |
+| Item | Description |
 |---|---|
-| Design reference | Figma or approved mockup link |
 | Screen name | Name of the screen |
-| Components | Required UI components |
-| Typography | Font styles and hierarchy |
+| Design reference | Approved mockup or Figma link |
+| Components | Required interface components |
 | Colors | Approved design-system tokens |
-| Spacing | Padding, margins, and gaps |
+| Typography | Font styles and hierarchy |
+| Spacing | Margins, padding, and gaps |
 | Responsive behavior | Desktop, tablet, and mobile rules |
 | Interactions | Expected user actions and states |
-| Assets | Icons, illustrations, and other resources |
-| Notes | Special implementation requirements |
+| Assets | Icons and other required resources |
+| Notes | Additional implementation instructions |
 
 ## 9. Implementation Guidelines
 
-- Reuse existing project components where possible.
-- Follow established naming conventions.
-- Avoid unnecessary duplicated styles.
-- Keep visual behavior consistent across screens.
+- Reuse existing components when possible.
+- Follow project naming conventions.
+- Avoid duplicated styles.
+- Maintain consistency across screens.
 - Implement responsive layouts.
-- Ensure forms and controls provide appropriate feedback.
-- Do not treat proposed designs as existing application functionality.
-- Confirm unclear requirements with the project team before implementation.
+- Provide appropriate interaction feedback.
+- Confirm unclear design requirements before implementation.
 
-## 10. Design Review Checklist
+## 10. Review Checklist
 
-- [ ] All required screens have approved mockups.
+- [ ] Required screens have mockups.
 - [ ] Layout and hierarchy are consistent.
-- [ ] Design-system colors are followed.
+- [ ] Colors follow the design system.
 - [ ] Typography is consistent.
 - [ ] Spacing is consistent.
-- [ ] Component states are documented.
+- [ ] Interactive states are documented.
 - [ ] Responsive layouts are reviewed.
-- [ ] Accessibility requirements are considered.
+- [ ] Accessibility is reviewed.
 - [ ] Developer handoff notes are complete.
 - [ ] Design links and assets are attached.
-- [ ] Design has been reviewed and approved.
+- [ ] Design review is completed.
 
 ## 11. Deliverables
 
-Expected deliverables for this issue:
-
-1. High-fidelity mockups for the agreed screens.
+1. High-fidelity mockups for agreed screens.
 2. Design references or Figma links.
-3. Component and interaction specifications.
-4. Responsive design notes.
-5. Developer handoff documentation.
-6. Design review checklist.
+3. Component specifications.
+4. Interaction-state documentation.
+5. Responsive design notes.
+6. Developer handoff documentation.
 
-## 12. Limitations and Pending Work
+## 12. Pending Work and Limitations
 
-This Markdown document provides the design specification and handoff structure. It does not itself contain completed visual mockup assets or confirm that the proposed designs have been implemented.
+This document provides the specifications and handoff structure. It does not represent completed visual mockup assets or implemented UI changes.
 
-The following must still be supplied or verified:
-
-- Actual high-fidelity mockup files
-- Approved Figma or design links
-- Final screen list
-- Confirmed component specifications
-- Design review approval
-
-Update this document when the actual mockups and approved handoff details are available.
+Actual mockup files, approved design links, final screen requirements, and design approval must still be supplied or verified.
