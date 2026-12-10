@@ -5,7 +5,7 @@
 - Branch: db/s3-dba-02
 
 ## Objective
-Ensure employee job history records do not contain duplicate effective dates where the existing business rules require unique dates.
+Ensure employee job history records do not contain duplicate effective dates according to the confirmed business rules.
 
 ## Scope
 - Review the existing employee job history table.
@@ -25,7 +25,7 @@ Ensure employee job history records do not contain duplicate effective dates whe
 - Verify duplicate effective dates are rejected according to the confirmed uniqueness rule.
 - Verify different employees can have valid records on the same date.
 - Verify valid historical records remain accepted.
-- Test updates and inserts.
+- Test inserts and updates.
 - Confirm existing data does not violate the proposed constraint.
 
 ## Safety
