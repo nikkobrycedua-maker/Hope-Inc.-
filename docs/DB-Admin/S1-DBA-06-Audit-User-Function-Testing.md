@@ -17,7 +17,7 @@ Update audit_user() so audit_log records the authenticated user responsible for 
 ## Validation
 
 - Verify the correct authenticated user is recorded.
-- Verify audit records are created for the expected operations.
+- Verify audit records are created for expected operations.
 - Verify unauthenticated operations are handled safely.
 - Verify existing audit functionality remains intact.
 - Run the relevant database tests.
